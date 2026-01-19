@@ -11,44 +11,25 @@
 - 💾 浏览器本地存储
 - 📱 响应式设计，支持移动设备
 
-## 部署到GitHub Pages
+## 使用方法
 
-### 方法一：直接上传（推荐给初学者）
+- 创建新笔记：点击"新建笔记"按钮
+- 编辑笔记：在左侧列表点击笔记，右侧编辑
+- 保存笔记：编辑后点击"保存"按钮
+- 添加标签：在标签区域输入标签，按回车添加
+- 搜索笔记：在搜索框输入关键词
+- 删除笔记：打开笔记后点击"删除"按钮
 
-1. **创建GitHub仓库**
-   - 访问 https://github.com/new
-   - 输入仓库名称（如：my-knowledge-base）
-   - 选择"Public"（公开）
-   - 点击"Create repository"
+## 数据存储
 
-2. **上传文件**
-   - 下载本项目的4个文件：
-     - `index.html`
-     - `style.css`
-     - `script.js`
-     - `README.md`（本文件）
-   - 在GitHub仓库页面，点击"Add file" → "Upload files"
-   - 将4个文件拖入上传区域
-   - 点击"Commit changes"
+- 所有笔记存储在浏览器的LocalStorage中
+- 数据不会上传到服务器，仅在本地保存
+- 清除浏览器缓存会删除所有笔记（建议定期备份）
+- 备份数据
 
-3. **启用GitHub Pages**
-   - 进入仓库的"Settings"（设置）
-   - 左侧菜单点击"Pages"
-   - 在"Source"下选择"Deploy from a branch"
-   - 选择分支为"main"，文件夹为"/ (root)"
-   - 点击"Save"
-   - 等待几分钟，然后访问显示的链接（如：https://你的用户名.github.io/my-knowledge-base/）
+## 手动备份：
 
-### 方法二：使用Git命令行
-
-```bash
-# 克隆仓库（如果你使用git）
-git clone https://github.com/你的用户名/my-knowledge-base.git
-cd my-knowledge-base
-
-# 将本项目的4个文件复制到文件夹中
-# 然后提交并推送
-
-git add .
-git commit -m "Initial commit"
-git push
+- 打开浏览器开发者工具（F12）
+- 进入"Application" → "Local Storage"
+- 找到"knowledgeNotes"键
+- 复制JSON数据保存到本地文件
