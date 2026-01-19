@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的知识库 - 个人学习笔记</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 标题区域 -->
+        <header>
+            <h1><i class="fas fa-book"></i> 我的知识库</h1>
+            <p class="subtitle">记录学习知识和经验总结</p>
+        </header>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧：笔记列表 -->
+            <div class="sidebar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索笔记...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div class="notes-list" id="notesList">
+                    <!-- 笔记列表将在这里动态生成 -->
+                </div>
+                
+                <button id="newNoteBtn" class="btn-primary">
+                    <i class="fas fa-plus"></i> 新建笔记
+                </button>
+            </div>
+
+            <!-- 右侧：编辑区域 -->
+            <div class="editor-area">
+                <div class="editor-header">
+                    <input type="text" id="noteTitle" placeholder="输入标题...">
+                    <div class="editor-actions">
+                        <button id="saveNoteBtn" class="btn-success">
+                            <i class="fas fa-save"></i> 保存
+                        </button>
+                        <button id="deleteNoteBtn" class="btn-danger">
+                            <i class="fas fa-trash"></i> 删除
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="editor-tools">
+                    <button class="tool-btn" data-format="bold"><i class="fas fa-bold"></i></button>
+                    <button class="tool-btn" data-format="italic"><i class="fas fa-italic"></i></button>
+                    <button class="tool-btn" data-format="h2"><i class="fas fa-heading"></i> H2</button>
+                    <button class="tool-btn" data-format="code"><i class="fas fa-code"></i></button>
+                    <button class="tool-btn" data-format="list"><i class="fas fa-list"></i></button>
+                </div>
+                
+                <textarea id="noteContent" placeholder="开始记录你的知识..."></textarea>
+                
+                <div class="preview-area">
+                    <h3><i class="fas fa-eye"></i> 预览</h3>
+                    <div id="previewContent"></div>
+                </div>
+                
+                <!-- 标签区域 -->
+                <div class="tags-section">
+                    <div class="tags-input">
+                        <input type="text" id="tagInput" placeholder="添加标签（按回车添加）">
+                        <button id="addTagBtn"><i class="fas fa-tag"></i></button>
+                    </div>
+                    <div class="tags-list" id="tagsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计信息 -->
+        <footer>
+            <div class="stats">
+                <span><i class="fas fa-sticky-note"></i> 笔记总数: <span id="totalNotes">0</span></span>
+                <span><i class="fas fa-calendar"></i> 最后更新: <span id="lastUpdated">-</span></span>
+                <span><i class="fas fa-database"></i> 存储方式: 浏览器本地存储</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 导入脚本 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
